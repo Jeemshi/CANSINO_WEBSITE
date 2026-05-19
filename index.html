@@ -1,0 +1,896 @@
+Here is the updated HTML document with the image paths changed to your local files.
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Nicca Lorraine Cansino | Culinary Portfolio — Artisan Plates</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #fefaf8;
+      color: #2c2418;
+      scroll-behavior: smooth;
+      line-height: 1.5;
+    }
+
+    h1, h2, h3, .logo, .nav-links a {
+      font-family: 'Playfair Display', serif;
+    }
+
+    h2 {
+      font-size: 2.4rem;
+      font-weight: 500;
+      letter-spacing: -0.5px;
+      color: #2c2418;
+      margin-bottom: 2rem;
+      position: relative;
+      display: inline-block;
+    }
+
+    h2:after {
+      content: '';
+      position: absolute;
+      bottom: -10px;
+      left: 0;
+      width: 70px;
+      height: 2px;
+      background: #d47f96;
+      border-radius: 2px;
+    }
+
+    .section-header {
+      text-align: center;
+      margin-bottom: 3.5rem;
+    }
+
+    .section-header h2:after {
+      left: 50%;
+      transform: translateX(-50%);
+      width: 90px;
+      background: #e8a0b4;
+    }
+
+    /* navigation */
+    nav {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      background: rgba(254, 250, 248, 0.96);
+      backdrop-filter: blur(14px);
+      padding: 1rem 5%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      z-index: 1000;
+      box-shadow: 0 4px 24px rgba(0,0,0,0.02);
+      border-bottom: 1px solid rgba(232, 160, 180, 0.25);
+    }
+
+    .logo {
+      font-size: 1.5rem;
+      font-weight: 600;
+      letter-spacing: 1px;
+      background: linear-gradient(135deg, #c46880 0%, #e8a0b4 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .logo span {
+      color: #2c2418;
+      background: none;
+      font-weight: 400;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2.6rem;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: #2c2418;
+      font-weight: 500;
+      font-size: 0.9rem;
+      letter-spacing: 0.5px;
+      transition: 0.25s;
+      position: relative;
+    }
+
+    .nav-links a:after {
+      content: '';
+      position: absolute;
+      bottom: -6px;
+      left: 0;
+      width: 0%;
+      height: 2px;
+      background: #e8a0b4;
+      transition: 0.3s;
+    }
+
+    .nav-links a:hover:after {
+      width: 100%;
+    }
+
+    .nav-links a:hover {
+      color: #c46880;
+    }
+
+    .menu-icon {
+      display: none;
+      font-size: 1.6rem;
+      cursor: pointer;
+      color: #2c2418;
+    }
+
+    /* hero */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 8%;
+      position: relative;
+      background-image: url('https://images.unsplash.com/photo-1556910103-1c02745aae4d?w=1600&h=1000&fit=crop');
+      background-size: cover;
+      background-position: center 30%;
+      background-attachment: fixed;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: radial-gradient(circle at 20% 40%, rgba(254, 250, 248, 0.88) 0%, rgba(253, 240, 240, 0.92) 100%);
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 3;
+      max-width: 620px;
+    }
+
+    .hero-subtitle {
+      font-size: 0.8rem;
+      letter-spacing: 5px;
+      text-transform: uppercase;
+      color: #c46880;
+      font-weight: 500;
+      margin-bottom: 1rem;
+    }
+
+    .hero h1 {
+      font-size: 4.5rem;
+      font-weight: 700;
+      line-height: 1.15;
+      margin-bottom: 1rem;
+      color: #1e1610;
+    }
+
+    .hero-tagline {
+      font-size: 1.2rem;
+      color: #5c4b3a;
+      font-style: italic;
+      margin-bottom: 1.5rem;
+      border-left: 3px solid #e8a0b4;
+      padding-left: 1.2rem;
+    }
+
+    .hero-bio {
+      color: #4a3b2e;
+      margin-bottom: 2rem;
+      line-height: 1.7;
+    }
+
+    .profile-wrapper {
+      position: relative;
+      z-index: 3;
+    }
+
+    .profile-pic {
+      width: 300px;
+      height: 300px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 6px solid rgba(255,255,240,0.9);
+      box-shadow: 0 25px 40px rgba(0,0,0,0.2);
+      transition: transform 0.4s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+    }
+
+    .profile-pic:hover {
+      transform: scale(1.02);
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 0.85rem 2.2rem;
+      background: #e8a0b4;
+      color: white;
+      text-decoration: none;
+      border-radius: 40px;
+      font-weight: 600;
+      font-size: 0.85rem;
+      letter-spacing: 1px;
+      transition: all 0.3s;
+      border: none;
+      cursor: pointer;
+      box-shadow: 0 6px 14px rgba(232,160,180,0.3);
+    }
+
+    .btn:hover {
+      background: #ce7c94;
+      transform: translateY(-3px);
+    }
+
+    .btn-outline {
+      background: transparent;
+      border: 1.5px solid #e8a0b4;
+      color: #e8a0b4;
+      box-shadow: none;
+      margin-left: 1rem;
+    }
+
+    .btn-outline:hover {
+      background: #e8a0b4;
+      color: white;
+    }
+
+    .container {
+      max-width: 1300px;
+      margin: 0 auto;
+      padding: 5rem 5%;
+    }
+
+    /* background sections */
+    .about-section, .skills-section, .gallery-section, .contact-section {
+      position: relative;
+      background-size: cover;
+      background-attachment: fixed;
+      background-position: center;
+    }
+
+    .about-section {
+      background-image: url('https://images.unsplash.com/photo-1507048331197-7d4ac70811cf?w=1600&h=900&fit=crop');
+    }
+    .skills-section {
+      background-image: url('https://images.unsplash.com/photo-1556906781-9a412961c28c?w=1600&h=900&fit=crop');
+    }
+    .gallery-section {
+      background-image: url('https://images.unsplash.com/photo-1482049016688-2d3e1b311543?w=1600&h=900&fit=crop');
+    }
+    .contact-section {
+      background-image: url('https://images.unsplash.com/photo-1550966871-3ed3cdb5ed0c?w=1600&h=900&fit=crop');
+    }
+
+    .about-section::before, .skills-section::before, .gallery-section::before, .contact-section::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(254, 250, 248, 0.94);
+    }
+
+    .about-section .container, .skills-section .container, .gallery-section .container, .contact-section .container {
+      position: relative;
+      z-index: 2;
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: start;
+    }
+
+    .about-text p {
+      margin-bottom: 1.2rem;
+      color: #3e3023;
+      line-height: 1.7;
+    }
+
+    .about-highlight {
+      background: rgba(253, 240, 240, 0.9);
+      padding: 1.5rem;
+      border-left: 5px solid #e8a0b4;
+      margin: 1.5rem 0;
+      font-style: italic;
+      border-radius: 0 20px 20px 0;
+    }
+
+    .info-list {
+      list-style: none;
+      background: #ffffffcc;
+      backdrop-filter: blur(2px);
+      padding: 1.7rem;
+      border-radius: 24px;
+    }
+
+    .info-list li {
+      padding: 0.7rem 0;
+      border-bottom: 1px solid #eedfd9;
+      display: flex;
+      gap: 1rem;
+      align-items: center;
+    }
+
+    .info-list li i {
+      color: #e8a0b4;
+      width: 28px;
+    }
+
+    /* skills */
+    .skills-container {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2rem;
+    }
+
+    .skill-category {
+      background: rgba(255, 255, 255, 0.92);
+      padding: 2rem 1.8rem;
+      border-radius: 28px;
+      transition: all 0.3s;
+      border: 1px solid #f3e3dd;
+    }
+
+    .skill-category:hover {
+      transform: translateY(-8px);
+      background: white;
+      border-color: #e8a0b4;
+    }
+
+    .skill-icon {
+      font-size: 2.4rem;
+      color: #e8a0b4;
+      margin-bottom: 1.2rem;
+    }
+
+    .skill-list {
+      list-style: none;
+    }
+    .skill-list li {
+      padding: 0.4rem 0;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: #4a3b2e;
+    }
+    .skill-list li i {
+      font-size: 0.7rem;
+      color: #e8a0b4;
+    }
+
+    /* premium carousel - auto showcase + swipe + smooth Netflix style */
+    .gallery-carousel {
+      width: 100%;
+      position: relative;
+      border-radius: 32px;
+      overflow: hidden;
+      box-shadow: 0 25px 45px rgba(0,0,0,0.2);
+      background: #1a110b;
+      touch-action: pan-y pinch-zoom;
+    }
+
+    .carousel-track-container {
+      overflow: hidden;
+      width: 100%;
+      cursor: grab;
+    }
+    .carousel-track-container:active {
+      cursor: grabbing;
+    }
+
+    .carousel-track {
+      display: flex;
+      transition: transform 0.5s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+      will-change: transform;
+    }
+
+    .carousel-slide {
+      flex: 0 0 100%;
+      aspect-ratio: 16 / 9;
+      position: relative;
+    }
+
+    .carousel-slide img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      pointer-events: none;
+    }
+
+    /* netflix-style gradient overlay */
+    .carousel-slide::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      height: 35%;
+      background: linear-gradient(to top, rgba(0,0,0,0.5), transparent);
+      pointer-events: none;
+    }
+
+    .carousel-btn {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      background: rgba(0,0,0,0.55);
+      backdrop-filter: blur(8px);
+      border: none;
+      color: white;
+      font-size: 1.8rem;
+      padding: 0.5rem 1rem;
+      cursor: pointer;
+      z-index: 15;
+      border-radius: 50px;
+      transition: 0.2s;
+      font-weight: bold;
+      width: 44px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .carousel-btn:hover {
+      background: #e8a0b4;
+      color: #1e1610;
+    }
+    .carousel-btn-left {
+      left: 16px;
+    }
+    .carousel-btn-right {
+      right: 16px;
+    }
+    .carousel-dots {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      margin-top: 1.8rem;
+    }
+    .dot {
+      width: 10px;
+      height: 10px;
+      background: #d9c2b8;
+      border-radius: 50%;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+    .dot.active {
+      background: #e8a0b4;
+      width: 28px;
+      border-radius: 12px;
+    }
+
+    /* contact & footer */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3rem;
+      background: rgba(255,255,248,0.96);
+      padding: 2.8rem;
+      border-radius: 36px;
+    }
+    .contact-detail {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      margin: 1.5rem 0;
+    }
+    .social-links a {
+      width: 42px;
+      height: 42px;
+      background: white;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: #e8a0b4;
+      transition: 0.2s;
+      text-decoration: none;
+    }
+    .social-links a:hover {
+      background: #e8a0b4;
+      color: white;
+    }
+    .contact-form input, .contact-form textarea {
+      background: white;
+      border: 1px solid #f0ded6;
+      border-radius: 24px;
+      padding: 1rem;
+      width: 100%;
+      margin-bottom: 1rem;
+    }
+    footer {
+      background: #1e1610;
+      color: #dccfc4;
+      text-align: center;
+      padding: 2rem;
+    }
+
+    @media (max-width: 950px) {
+      .hero { flex-direction: column; text-align: center; padding-top: 8rem; gap: 2rem; }
+      .hero h1 { font-size: 3rem; }
+      .profile-pic { width: 200px; height: 200px; }
+      .about-grid, .skills-container, .contact-grid { grid-template-columns: 1fr; }
+      .nav-links { display: none; flex-direction: column; background: white; position: absolute; top: 70px; left: 0; width: 100%; padding: 2rem; text-align: center; border-bottom: 1px solid #e8a0b4; }
+      .menu-icon { display: block; }
+      .carousel-btn { width: 36px; font-size: 1.4rem; }
+    }
+  </style>
+</head>
+<body>
+
+<nav>
+  <div class="logo">LPU<span> CANSINO</span></div>
+  <div class="menu-icon"><i class="fas fa-utensils"></i></div>
+  <div class="nav-links">
+    <a href="#home">HOME</a>
+    <a href="#about">ABOUT</a>
+    <a href="#skills">SKILLS</a>
+    <a href="#gallery">GALLERY</a>
+    <a href="#contact">CONTACT</a>
+  </div>
+</nav>
+
+<section id="home" class="hero">
+  <div class="hero-content">
+    <div class="hero-subtitle">CULINARY ARTIST</div>
+    <h1>Nicca Lorraine<br>M. Cansino</h1>
+    <div class="hero-tagline">"Where technique meets emotion"</div>
+    <p class="hero-bio">Lyceum of the Philippines University culinary student with a passion for precision, artistry, and unforgettable flavors. Every plate is a crafted experience.</p>
+    <a href="#gallery" class="btn">VIEW PORTFOLIO</a>
+    <a href="#contact" class="btn btn-outline">GET IN TOUCH</a>
+  </div>
+  <div class="profile-wrapper">
+    <img class="profile-pic" src="Nicca.jpg" alt="Nicca Lorraine Cansino">
+  </div>
+</section>
+
+<main>
+  <section id="about" class="about-section">
+    <div class="container">
+      <div class="section-header"><h2>Behind the Plate</h2></div>
+      <div class="about-grid">
+        <div class="about-text">
+          <p><strong>Nicca Lorraine Cansino</strong> — a culinary artist driven by precision and creativity. Currently pursuing Cruise Line Operation specialized in Culinary Arts at <strong>Lyceum of the Philippines University</strong>, she blends classical techniques with an intuitive touch, always seeking to elevate ingredients into memorable stories.</p>
+          <p>Her kitchen philosophy: <em>“Respect the process, refine the details, and plate with intention.”</em> With deep dedication to both savory and pastry arts, Nicca strives to bring warmth and elegance to every dish.</p>
+          <div class="about-highlight"><i class="fas fa-leaf" style="color:#e8a0b4; margin-right: 8px;"></i> “Cooking is my language — every slice, every fold, every simmer speaks.”</div>
+        </div>
+        <div>
+          <ul class="info-list">
+            <li><i class="fas fa-graduation-cap"></i> <strong>Education:</strong> Cruise Line Operation specialized in Culinary Arts</li>
+            <li><i class="fas fa-kitchen-set"></i> <strong>Specialties:</strong> Baking & Pastry, Precision Cutting, Fresh Pasta</li>
+            <li><i class="fas fa-language"></i> <strong>Languages:</strong> Filipino (Native), English (Fluent)</li>
+            <li><i class="fas fa-heart"></i> <strong>Philosophy:</strong> Detail-driven, ingredient-focused, artful plating</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="skills" class="skills-section">
+    <div class="container">
+      <div class="section-header"><h2>Core Specialties</h2></div>
+      <div class="skills-container">
+        <div class="skill-category">
+          <div class="skill-icon"><i class="fas fa-bread-slice"></i></div>
+          <h3>Baking & Pastry</h3>
+          <ul class="skill-list">
+            <li><i class="fas fa-circle"></i> Artisan Sourdough & Viennoiserie</li>
+            <li><i class="fas fa-circle"></i> Laminated Doughs (Croissant, Danishes)</li>
+            <li><i class="fas fa-circle"></i> Plated Desserts & Chocolate Work</li>
+            <li><i class="fas fa-circle"></i> Custards, Mousses, and Tarts</li>
+            <li><i class="fas fa-circle"></i> Filipino Kakanin & Modernized Rice Cakes</li>
+          </ul>
+        </div>
+        <div class="skill-category">
+          <div class="skill-icon"><i class="fas fa-cut"></i></div>
+          <h3>Precision Cutting</h3>
+          <ul class="skill-list">
+            <li><i class="fas fa-circle"></i> Classic Knife Cuts (Julienne, Brunoise, Chiffonade)</li>
+            <li><i class="fas fa-circle"></i> Vegetable Tourné & Carving</li>
+            <li><i class="fas fa-circle"></i> Butchery: Poultry & Fish Fabrication</li>
+            <li><i class="fas fa-circle"></i> Fruit Garnishes & Decorative Cuts</li>
+            <li><i class="fas fa-circle"></i> Sashimi-grade slicing techniques</li>
+          </ul>
+        </div>
+        <div class="skill-category">
+          <div class="skill-icon"><i class="fas fa-egg"></i></div>
+          <h3>Pasta & Dough</h3>
+          <ul class="skill-list">
+            <li><i class="fas fa-circle"></i> Fresh Egg Pasta (Tagliatelle, Pappardelle)</li>
+            <li><i class="fas fa-circle"></i> Stuffed Pasta: Ravioli, Tortellini</li>
+            <li><i class="fas fa-circle"></i> Flavored & Colored Doughs (Squid ink, spinach)</li>
+            <li><i class="fas fa-circle"></i> Gnocchi & Dumpling Craft</li>
+            <li><i class="fas fa-circle"></i> Sauce pairing & emulsion finishing</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Gallery: Auto-showcase + Swipe + local images 1.jpg to 5.jpg -->
+  <section id="gallery" class="gallery-section">
+    <div class="container">
+      <div class="section-header"><h2>Visual Portfolio</h2></div>
+      <div class="gallery-carousel" id="galleryCarousel">
+        <button class="carousel-btn carousel-btn-left" id="prevBtn"><i class="fas fa-chevron-left"></i></button>
+        <button class="carousel-btn carousel-btn-right" id="nextBtn"><i class="fas fa-chevron-right"></i></button>
+        <div class="carousel-track-container" id="trackContainer">
+          <div class="carousel-track" id="carouselTrack">
+            <!-- 5 local images: 1.jpg through 5.jpg -->
+            <div class="carousel-slide"><img src="1.jpg" alt="Culinary creation 1"></div>
+            <div class="carousel-slide"><img src="2.jpg" alt="Culinary creation 2"></div>
+            <div class="carousel-slide"><img src="3.jpg" alt="Culinary creation 3"></div>
+            <div class="carousel-slide"><img src="4.jpg" alt="Culinary creation 4"></div>
+            <div class="carousel-slide"><img src="5.jpg" alt="Culinary creation 5"></div>
+          </div>
+        </div>
+      </div>
+      <div class="carousel-dots" id="carouselDots"></div>
+    </div>
+  </section>
+
+  <section id="contact" class="contact-section">
+    <div class="container">
+      <div class="section-header"><h2>Connect With Me</h2></div>
+      <div class="contact-grid">
+        <div class="contact-info">
+          <h3>Let's create something beautiful</h3>
+          <p>Open for collaborations, kitchen stages, or just a conversation about flavor and technique.</p>
+          <div class="contact-detail"><i class="fas fa-envelope"></i><span>nicca.cansino@lpu.edu.ph</span></div>
+          <div class="contact-detail"><i class="fas fa-phone-alt"></i><span>+63 917 234 5678</span></div>
+          <div class="contact-detail"><i class="fas fa-map-marker-alt"></i><span>Manila, Philippines</span></div>
+          <div class="social-links">
+            <a href="#"><i class="fab fa-instagram"></i></a>
+            <a href="#"><i class="fab fa-linkedin-in"></i></a>
+            <a href="#"><i class="fab fa-facebook-f"></i></a>
+          </div>
+        </div>
+        <div>
+          <form class="contact-form">
+            <input type="text" placeholder="Your name" required>
+            <input type="email" placeholder="Email address" required>
+            <textarea rows="4" placeholder="Message..."></textarea>
+            <button type="submit" class="btn" style="width:100%">Send Message</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <p>&copy; 2026 Nicca Lorraine M. Cansino — Lyceum of the Philippines University Culinary Portfolio</p>
+  <p style="margin-top: 0.5rem; font-size: 0.75rem;">Designed with <i class="fas fa-heart" style="color: #e8a0b4;"></i> for the love of gastronomy</p>
+</footer>
+
+<script>
+  (function(){
+    // ---------- AUTO-SHOWCASE + SWIPE CAROUSEL ----------
+    const track = document.getElementById('carouselTrack');
+    const slides = Array.from(document.querySelectorAll('.carousel-slide'));
+    const prevButton = document.getElementById('prevBtn');
+    const nextButton = document.getElementById('nextBtn');
+    const dotsContainer = document.getElementById('carouselDots');
+    const container = document.getElementById('trackContainer');
+    
+    let currentIndex = 0;
+    const totalSlides = slides.length;
+    let autoInterval;
+    const AUTO_DELAY = 4000; // 4 seconds auto transition
+    
+    let startX = 0;
+    let currentTranslate = 0;
+    let isDragging = false;
+    let startTransform = 0;
+    
+    // Create dots
+    function createDots() {
+      dotsContainer.innerHTML = '';
+      for (let i = 0; i < totalSlides; i++) {
+        const dot = document.createElement('div');
+        dot.classList.add('dot');
+        if (i === currentIndex) dot.classList.add('active');
+        dot.addEventListener('click', () => {
+          stopAutoPlay();
+          goToSlide(i);
+          startAutoPlay();
+        });
+        dotsContainer.appendChild(dot);
+      }
+    }
+    
+    function updateDots() {
+      const dots = document.querySelectorAll('.dot');
+      dots.forEach((dot, idx) => {
+        if (idx === currentIndex) dot.classList.add('active');
+        else dot.classList.remove('active');
+      });
+    }
+    
+    function getSlideWidth() {
+      return slides[0].getBoundingClientRect().width;
+    }
+    
+    function goToSlide(index, withTransition = true) {
+      if (index < 0) index = totalSlides - 1;
+      if (index >= totalSlides) index = 0;
+      currentIndex = index;
+      const slideWidth = getSlideWidth();
+      const newTranslate = -currentIndex * slideWidth;
+      if (!withTransition) {
+        track.style.transition = 'none';
+      } else {
+        track.style.transition = 'transform 0.5s cubic-bezier(0.2, 0.9, 0.4, 1.1)';
+      }
+      track.style.transform = `translateX(${newTranslate}px)`;
+      if (!withTransition) {
+        // force reflow then restore transition
+        track.offsetHeight;
+        track.style.transition = 'transform 0.5s cubic-bezier(0.2, 0.9, 0.4, 1.1)';
+      }
+      updateDots();
+    }
+    
+    function nextSlide() {
+      goToSlide(currentIndex + 1);
+    }
+    
+    function prevSlide() {
+      goToSlide(currentIndex - 1);
+    }
+    
+    function startAutoPlay() {
+      if (autoInterval) clearInterval(autoInterval);
+      autoInterval = setInterval(() => {
+        nextSlide();
+      }, AUTO_DELAY);
+    }
+    
+    function stopAutoPlay() {
+      if (autoInterval) {
+        clearInterval(autoInterval);
+        autoInterval = null;
+      }
+    }
+    
+    // Swipe / Drag functionality (touch + mouse)
+    function handleDragStart(e) {
+      stopAutoPlay();
+      isDragging = true;
+      startX = e.type.includes('mouse') ? e.pageX : e.touches[0].clientX;
+      const slideWidth = getSlideWidth();
+      startTransform = -currentIndex * slideWidth;
+      track.style.transition = 'none';
+      track.style.cursor = 'grabbing';
+    }
+    
+    function handleDragMove(e) {
+      if (!isDragging) return;
+      e.preventDefault();
+      const currentX = e.type.includes('mouse') ? e.pageX : e.touches[0].clientX;
+      const diff = currentX - startX;
+      const slideWidth = getSlideWidth();
+      let newTranslate = startTransform + diff;
+      // optional resistance at edges
+      const maxEdge = 0;
+      const minEdge = -(totalSlides - 1) * slideWidth;
+      if (newTranslate > maxEdge) newTranslate = maxEdge + (newTranslate - maxEdge) * 0.3;
+      if (newTranslate < minEdge) newTranslate = minEdge + (newTranslate - minEdge) * 0.3;
+      track.style.transform = `translateX(${newTranslate}px)`;
+    }
+    
+    function handleDragEnd(e) {
+      if (!isDragging) return;
+      isDragging = false;
+      track.style.cursor = '';
+      const endX = e.type.includes('mouse') ? e.pageX : e.changedTouches[0].clientX;
+      const diff = endX - startX;
+      const slideWidth = getSlideWidth();
+      const threshold = slideWidth * 0.2;
+      
+      let newIndex = currentIndex;
+      if (Math.abs(diff) > threshold) {
+        if (diff > 0) newIndex = currentIndex - 1;
+        else newIndex = currentIndex + 1;
+      }
+      if (newIndex < 0) newIndex = totalSlides - 1;
+      if (newIndex >= totalSlides) newIndex = 0;
+      goToSlide(newIndex, true);
+      startAutoPlay();
+    }
+    
+    // Event listeners for swipe + mouse drag
+    const trackContainer = document.getElementById('trackContainer');
+    
+    trackContainer.addEventListener('mousedown', handleDragStart);
+    window.addEventListener('mousemove', handleDragMove);
+    window.addEventListener('mouseup', handleDragEnd);
+    
+    trackContainer.addEventListener('touchstart', handleDragStart, { passive: false });
+    window.addEventListener('touchmove', handleDragMove, { passive: false });
+    window.addEventListener('touchend', handleDragEnd);
+    
+    // Buttons
+    prevButton.addEventListener('click', (e) => {
+      e.stopPropagation();
+      stopAutoPlay();
+      prevSlide();
+      startAutoPlay();
+    });
+    nextButton.addEventListener('click', (e) => {
+      e.stopPropagation();
+      stopAutoPlay();
+      nextSlide();
+      startAutoPlay();
+    });
+    
+    // Pause auto on hover
+    const carouselArea = document.querySelector('.gallery-carousel');
+    carouselArea.addEventListener('mouseenter', stopAutoPlay);
+    carouselArea.addEventListener('mouseleave', startAutoPlay);
+    
+    // Resize handler: recalc position
+    let resizeTimer;
+    window.addEventListener('resize', () => {
+      clearTimeout(resizeTimer);
+      resizeTimer = setTimeout(() => {
+        const slideWidth = getSlideWidth();
+        const newTranslate = -currentIndex * slideWidth;
+        track.style.transition = 'none';
+        track.style.transform = `translateX(${newTranslate}px)`;
+        setTimeout(() => {
+          track.style.transition = 'transform 0.5s cubic-bezier(0.2, 0.9, 0.4, 1.1)';
+        }, 30);
+      }, 100);
+    });
+    
+    // init
+    createDots();
+    goToSlide(0, false);
+    startAutoPlay();
+    
+    // mobile menu
+    document.querySelector('.menu-icon').addEventListener('click', () => {
+      const navLinks = document.querySelector('.nav-links');
+      navLinks.style.display = navLinks.style.display === 'flex' ? 'none' : 'flex';
+    });
+    
+    // smooth scroll for nav
+    document.querySelectorAll('.nav-links a').forEach(anchor => {
+      anchor.addEventListener('click', function(e) {
+        e.preventDefault();
+        const targetId = this.getAttribute('href');
+        if (targetId && targetId !== '#') {
+          const target = document.querySelector(targetId);
+          if (target) {
+            target.scrollIntoView({ behavior: 'smooth' });
+            if (window.innerWidth <= 950) {
+              document.querySelector('.nav-links').style.display = 'none';
+            }
+          }
+        }
+      });
+    });
+  })();
+</script>
+</body>
+</html>
+```
